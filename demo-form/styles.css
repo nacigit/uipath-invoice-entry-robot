@@ -20,9 +20,7 @@ select { background: #fff; }
 .with-addon { position: relative; display: flex; align-items: center; gap: .4rem; margin-top: .25rem; }
 .with-addon input { margin-top: 0; flex: 1 1 auto; min-width: 0; }
 .unit { flex: none; min-width: 2.5rem; font-size: .9rem; color: var(--muted); }
-button.calendar { flex: none; padding: .5rem; line-height: 0; color: var(--accent); background: #fff; }
-.calendar svg { width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-width: 2; }
-.picker { position: absolute; right: 0; bottom: 0; width: 1px; height: 1px; margin: 0; padding: 0; border: 0; opacity: 0; pointer-events: none; }
+.picker { position: absolute; left: 0; bottom: 0; width: 1px; height: 1px; margin: 0; padding: 0; border: 0; opacity: 0; pointer-events: none; }
 .field-error { margin: .25rem 0 0; font-size: .85rem; font-weight: bold; color: var(--bad); }
 .field-error:empty { display: none; }
 [aria-invalid="true"] { border-color: var(--bad); box-shadow: 0 0 0 1px var(--bad); }
@@ -35,3 +33,4 @@ p[role="status"] { min-height: 1.5rem; margin: .75rem 0; }
 table { width: 100%; border-collapse: collapse; margin-bottom: 1rem; font-size: .9rem; }
 th, td { text-align: left; padding: .45rem; border-bottom: 1px solid var(--line); }
 td { overflow-wrap: anywhere; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }

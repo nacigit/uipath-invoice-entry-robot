@@ -88,24 +88,26 @@ function onFieldInput(event) {
   if (event.target.id === "currency") showCurrency();
 }
 
-// --- Calendar buttons: the browser's own date picker fills the text field ---
+// --- Date fields: typed as text, or chosen in the browser's own date picker ---
+// A click on the field, or Alt+Down, opens the picker. Typing always works.
 
-function setUpCalendar(button) {
-  const input = byId(button.dataset.dateFor);
+function setUpCalendar(input) {
   const picker = byId(`${input.id}-picker`);
-  if (typeof picker.showPicker !== "function") {
-    button.hidden = true; // Old browser: the date can still be typed
-    return;
-  }
-  button.addEventListener("click", () => {
+  if (typeof picker.showPicker !== "function") return; // Old browser: typing only
+  const open = () => {
     const typed = input.value.trim();
     picker.value = isRealDate(typed) ? typed : "";
     try {
       picker.showPicker();
     } catch (error) {
-      console.warn("Date picker could not open:", error);
-      showFieldHint(input, "The calendar could not open. Type the date as YYYY-MM-DD.");
+      console.warn("Date picker could not open:", error); // The date can still be typed
     }
+  };
+  input.addEventListener("click", open);
+  input.addEventListener("keydown", (event) => {
+    if (!event.altKey || event.key !== "ArrowDown") return;
+    event.preventDefault();
+    open();
   });
   picker.addEventListener("change", () => {
     if (!isRealDate(picker.value)) return; // Picker was cleared
@@ -213,7 +215,7 @@ async function start() {
   form.addEventListener("beforeinput", blockInvalidTyping);
   form.addEventListener("paste", rejectInvalidPaste);
   form.addEventListener("input", onFieldInput);
-  document.querySelectorAll("[data-date-for]").forEach(setUpCalendar);
+  FIELDS.filter((field) => field.format === "date").forEach((field) => setUpCalendar(byId(field.id)));
   byId("search-form").addEventListener("submit", searchInvoice);
   byId("clear-register").addEventListener("click", clearRegister);
   showCurrency();
