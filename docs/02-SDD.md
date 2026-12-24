@@ -57,7 +57,8 @@ All in `Config.xlsx`. Paths are relative to the project.
 | --- | --- |
 | `InputFile`, `OutputFolder` | Where files are read and written |
 | `FormUrl` | Address of the local web form |
-| `AllowedCurrencies`, `ApprovalLimit` | Values used by BR06 and BR07 |
+| `AllowedCurrencies`, `AmountTolerance` | Values used by BR06 and BR05 |
+| `ApprovalLimitMZN`, `ApprovalLimitUSD`, `ApprovalLimitZAR` | Limit per currency, used by BR07 |
 | `MaxRetries` | Retries after a system error (2) |
 | `MaxConsecutiveFailures` | Failures in a row before stopping (3) |
 | `TimeoutSeconds` | Longest wait for a screen element |
