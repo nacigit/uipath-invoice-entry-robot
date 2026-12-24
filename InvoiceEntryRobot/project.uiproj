@@ -1,0 +1,6 @@
+{
+  "Name": "InvoiceEntryRobot",
+  "ProjectType": "Process",
+  "Description": "Validates invoices from Excel, enters them in a web form and reports the results.",
+  "MainFile": "Main.xaml"
+}
