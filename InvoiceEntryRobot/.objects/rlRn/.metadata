@@ -1,0 +1,12 @@
+﻿{
+  "Name": "Chrome: Invoice smoke test",
+  "Type": "App",
+  "Id": "rlRnPU7LLkWDuC2CvuuvXw",
+  "Reference": "yPug7abVfEO5zQxFjLc5Ww/rlRnPU7LLkWDuC2CvuuvXw",
+  "Created": "2026-12-24T13:57:35.224624Z",
+  "Updated": "2026-12-24T13:57:35.224624Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationNext.Activities, Version=26.10.4.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.9.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

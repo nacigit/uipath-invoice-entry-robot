@@ -1,0 +1,13 @@
+﻿{
+  "Name": "Chrome: Invoice smoke test",
+  "Type": "Screen",
+  "Id": "76bnLQaeVEGzPAt0IXmQ6Q",
+  "Reference": "yPug7abVfEO5zQxFjLc5Ww/76bnLQaeVEGzPAt0IXmQ6Q",
+  "ParentRef": "yPug7abVfEO5zQxFjLc5Ww/I7iSw-dmc06Y3EnfM5AkvQ",
+  "Created": "2026-12-24T13:57:35.305145Z",
+  "Updated": "2026-12-24T13:57:35.305145Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationNext.Activities, Version=26.10.4.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.9.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}
