@@ -44,29 +44,26 @@
               <option value="MZN">MZN</option>
               <option value="USD">USD</option>
               <option value="ZAR">ZAR</option>
+              <option value="EUR">EUR</option>
             </select>
             <p id="currency-error" class="field-error" aria-live="polite"></p>
           </div>
           <div class="field">
             <label for="invoice-date">Invoice date</label>
             <div class="with-addon">
-              <input id="invoice-date" name="invoiceDate" maxlength="10" placeholder="YYYY-MM-DD" aria-describedby="invoice-date-error">
-              <button id="invoice-date-calendar" type="button" class="calendar" data-date-for="invoice-date" aria-label="Choose invoice date from a calendar">
-                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
-              </button>
+              <input id="invoice-date" name="invoiceDate" maxlength="10" placeholder="YYYY-MM-DD" aria-describedby="invoice-date-help invoice-date-error">
               <input id="invoice-date-picker" type="date" class="picker" min="0001-01-01" max="9999-12-31" tabindex="-1" aria-hidden="true">
             </div>
+            <span id="invoice-date-help" class="visually-hidden">Type the date, or press Alt and Down arrow to open a calendar.</span>
             <p id="invoice-date-error" class="field-error" aria-live="polite"></p>
           </div>
           <div class="field">
             <label for="due-date">Due date</label>
             <div class="with-addon">
-              <input id="due-date" name="dueDate" maxlength="10" placeholder="YYYY-MM-DD" aria-describedby="due-date-error">
-              <button id="due-date-calendar" type="button" class="calendar" data-date-for="due-date" aria-label="Choose due date from a calendar">
-                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
-              </button>
+              <input id="due-date" name="dueDate" maxlength="10" placeholder="YYYY-MM-DD" aria-describedby="due-date-help due-date-error">
               <input id="due-date-picker" type="date" class="picker" min="0001-01-01" max="9999-12-31" tabindex="-1" aria-hidden="true">
             </div>
+            <span id="due-date-help" class="visually-hidden">Type the date, or press Alt and Down arrow to open a calendar.</span>
             <p id="due-date-error" class="field-error" aria-live="polite"></p>
           </div>
           <div class="field">

@@ -23,7 +23,7 @@ attempts and time, plus a summary
 | BR04 | Invoice date is not in the future, and due date is not before it |
 | BR05 | Net + VAT = total, within 0.01 |
 | BR06 | Currency is MZN, USD or ZAR |
-| BR07 | Total is above zero and within the approval limit |
+| BR07 | Total is above zero and within the approval limit for its currency |
 
 An invoice that breaks one or more rules is marked `Rejected`, and the report
 lists every rule it breaks.

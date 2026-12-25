@@ -31,6 +31,7 @@ application layer only.
 | Excel input and report | Matches how the manual process works | Database: planned for a later version |
 | Screen automation | The target system is treated as having no API | API: the better choice when one exists |
 | One invoice at a time | Easy to trace, retry and audit | Parallel runs: not needed for this volume |
+| Enter VAT and total as printed on the invoice | Differences stay visible and BR05 can catch them | Automatic calculation: would hide supplier errors |
 
 Planned evolution: a dispatcher that fills an Orchestrator queue and a
 performer on REFramework. These become two processes, still not microservices.
@@ -57,7 +58,8 @@ All in `Config.xlsx`. Paths are relative to the project.
 | --- | --- |
 | `InputFile`, `OutputFolder` | Where files are read and written |
 | `FormUrl` | Address of the local web form |
-| `AllowedCurrencies`, `ApprovalLimit` | Values used by BR06 and BR07 |
+| `AllowedCurrencies`, `AmountTolerance` | Values used by BR06 and BR05 |
+| `ApprovalLimitMZN`, `ApprovalLimitUSD`, `ApprovalLimitZAR` | Limit per currency, used by BR07 |
 | `MaxRetries` | Retries after a system error (2) |
 | `MaxConsecutiveFailures` | Failures in a row before stopping (3) |
 | `TimeoutSeconds` | Longest wait for a screen element |

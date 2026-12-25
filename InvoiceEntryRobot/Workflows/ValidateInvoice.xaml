@@ -1,0 +1,118 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="ValidateInvoice" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="out_Reason" Type="OutArgument(x:String)" />
+    <x:Property Name="out_BrokenRules" Type="OutArgument(x:String)" />
+    <x:Property Name="in_Settings" Type="InArgument(scg:Dictionary(x:String, x:String))" />
+    <x:Property Name="in_RowIndex" Type="InArgument(x:Int32)" />
+    <x:Property Name="in_Invoices" Type="InArgument(sd:DataTable)" />
+  </x:Members>
+  <sap2010:ExpressionActivityEditor.ExpressionActivityEditor>C#</sap2010:ExpressionActivityEditor.ExpressionActivityEditor>
+  <sap2010:WorkflowViewState.IdRef>ActivityBuilder_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Text</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>System.ComponentModel</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>System.Xml.Serialization</x:String>
+      <x:String>System.Linq.Expressions</x:String>
+      <x:String>System.Numerics</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.CSharp</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization</AssemblyReference>
+      <AssemblyReference>System.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.ServiceModel.Activities</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>System.Net.Mail</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>System.Reflection.DispatchProxy</AssemblyReference>
+      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+      <AssemblyReference>System.Reflection.TypeExtensions</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.EventBasedAsync</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>System.Private.Xml</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+      <AssemblyReference>System.Runtime.Numerics</AssemblyReference>
+      <AssemblyReference>UiPath.Workflow</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="ValidateInvoice" sap:VirtualizedContainerService.HintSize="1106,716.656" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <ui:InvokeCode ContinueOnError="{x:Null}" Code="var row = in_Invoices.Rows[in_RowIndex];&#xA;var culture = System.Globalization.CultureInfo.InvariantCulture;&#xA;var problems = new System.Collections.Generic.List&lt;string&gt;();&#xA;&#xA;Func&lt;string, string&gt; text = name =&gt; Convert.ToString(row[name], culture).Trim();&#xA;&#xA;Func&lt;string, DateTime?&gt; date = name =&gt;&#xA;{&#xA;    if (row[name] is DateTime value) return value.Date;&#xA;    DateTime parsed;&#xA;    bool ok = DateTime.TryParseExact(text(name), &quot;yyyy-MM-dd&quot;, culture, System.Globalization.DateTimeStyles.None, out parsed);&#xA;    return ok ? parsed : (DateTime?)null;&#xA;};&#xA;&#xA;Func&lt;string, decimal?&gt; amount = name =&gt;&#xA;{&#xA;    decimal parsed;&#xA;    var style = System.Globalization.NumberStyles.AllowDecimalPoint | System.Globalization.NumberStyles.AllowLeadingSign;&#xA;    return decimal.TryParse(text(name), style, culture, out parsed) ? parsed : (decimal?)null;&#xA;};&#xA;&#xA;// BR01: all fields are filled&#xA;var fields = new[] { &quot;InvoiceNumber&quot;, &quot;SupplierName&quot;, &quot;SupplierNUIT&quot;, &quot;InvoiceDate&quot;, &quot;DueDate&quot;, &quot;Currency&quot;, &quot;NetAmount&quot;, &quot;VATAmount&quot;, &quot;TotalAmount&quot; };&#xA;var empty = fields.Where(name =&gt; text(name) == &quot;&quot;).ToList();&#xA;if (empty.Count &gt; 0) problems.Add(&quot;BR01: empty field &quot; + string.Join(&quot;, &quot;, empty));&#xA;&#xA;// BR02: NUIT has exactly 9 digits&#xA;var nuit = text(&quot;SupplierNUIT&quot;);&#xA;if (nuit != &quot;&quot; &amp;&amp; !(nuit.Length == 9 &amp;&amp; nuit.All(c =&gt; c &gt;= '0' &amp;&amp; c &lt;= '9'))) problems.Add(&quot;BR02: NUIT must have 9 digits&quot;);&#xA;&#xA;// BR03: number not used by an earlier row&#xA;var number = text(&quot;InvoiceNumber&quot;);&#xA;var usedEarlier = in_Invoices.AsEnumerable().Take(in_RowIndex)&#xA;    .Any(other =&gt; string.Equals(Convert.ToString(other[&quot;InvoiceNumber&quot;], culture).Trim(), number, StringComparison.OrdinalIgnoreCase));&#xA;if (number != &quot;&quot; &amp;&amp; usedEarlier) problems.Add(&quot;BR03: invoice number already used in this file&quot;);&#xA;&#xA;// BR04: valid dates, not in the future, due date not before invoice date&#xA;if (text(&quot;InvoiceDate&quot;) != &quot;&quot; &amp;&amp; text(&quot;DueDate&quot;) != &quot;&quot;)&#xA;{&#xA;    var invoiceDate = date(&quot;InvoiceDate&quot;);&#xA;    var dueDate = date(&quot;DueDate&quot;);&#xA;    if (invoiceDate == null || dueDate == null) problems.Add(&quot;BR04: date is not valid&quot;);&#xA;    else if (invoiceDate &gt; DateTime.Today) problems.Add(&quot;BR04: invoice date is in the future&quot;);&#xA;    else if (dueDate &lt; invoiceDate) problems.Add(&quot;BR04: due date is before invoice date&quot;);&#xA;}&#xA;&#xA;// BR05: net + VAT = total, within the tolerance&#xA;var net = amount(&quot;NetAmount&quot;);&#xA;var vat = amount(&quot;VATAmount&quot;);&#xA;var total = amount(&quot;TotalAmount&quot;);&#xA;if (text(&quot;NetAmount&quot;) != &quot;&quot; &amp;&amp; text(&quot;VATAmount&quot;) != &quot;&quot; &amp;&amp; text(&quot;TotalAmount&quot;) != &quot;&quot;)&#xA;{&#xA;    var tolerance = decimal.Parse(in_Settings[&quot;AmountTolerance&quot;], culture);&#xA;    if (net == null || vat == null || total == null) problems.Add(&quot;BR05: amount is not a number&quot;);&#xA;    else if (Math.Abs(net.Value + vat.Value - total.Value) &gt; tolerance) problems.Add(&quot;BR05: net + VAT does not equal total&quot;);&#xA;}&#xA;&#xA;// BR06: currency is allowed&#xA;var currency = text(&quot;Currency&quot;);&#xA;var allowed = in_Settings[&quot;AllowedCurrencies&quot;].Split(',').Select(code =&gt; code.Trim()).Contains(currency);&#xA;if (currency != &quot;&quot; &amp;&amp; !allowed) problems.Add(&quot;BR06: currency is not allowed&quot;);&#xA;&#xA;// BR07: total above zero and within the limit for its currency&#xA;if (total != null)&#xA;{&#xA;    if (total &lt;= 0) problems.Add(&quot;BR07: total must be above zero&quot;);&#xA;    else if (allowed &amp;&amp; total &gt; decimal.Parse(in_Settings[&quot;ApprovalLimit&quot; + currency], culture)) problems.Add(&quot;BR07: total is above the approval limit&quot;);&#xA;}&#xA;&#xA;out_BrokenRules = string.Join(&quot;, &quot;, problems.Select(problem =&gt; problem.Substring(0, 4)));&#xA;out_Reason = string.Join(&quot;; &quot;, problems);" DisplayName="Apply business rules" sap:VirtualizedContainerService.HintSize="650,48" sap2010:WorkflowViewState.IdRef="InvokeCode_1" Language="CSharp">
+      <ui:InvokeCode.Arguments>
+        <InArgument x:TypeArguments="sd:DataTable" x:Key="in_Invoices">
+          <CSharpValue x:TypeArguments="sd:DataTable" sap2010:WorkflowViewState.IdRef="CSharpValue`1_5">in_Invoices</CSharpValue>
+        </InArgument>
+        <InArgument x:TypeArguments="x:Int32" x:Key="in_RowIndex">
+          <CSharpValue x:TypeArguments="x:Int32" sap2010:WorkflowViewState.IdRef="CSharpValue`1_2">in_RowIndex</CSharpValue>
+        </InArgument>
+        <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="in_Settings">
+          <CSharpValue x:TypeArguments="scg:Dictionary(x:String, x:String)" sap2010:WorkflowViewState.IdRef="CSharpValue`1_3">in_Settings</CSharpValue>
+        </InArgument>
+        <OutArgument x:TypeArguments="x:String" x:Key="out_BrokenRules">
+          <CSharpReference x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpReference`1_3">out_BrokenRules</CSharpReference>
+        </OutArgument>
+        <OutArgument x:TypeArguments="x:String" x:Key="out_Reason">
+          <CSharpReference x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpReference`1_2">out_Reason</CSharpReference>
+        </OutArgument>
+      </ui:InvokeCode.Arguments>
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </ui:InvokeCode>
+  </Sequence>
+</Activity>

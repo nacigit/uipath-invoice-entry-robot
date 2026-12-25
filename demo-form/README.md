@@ -20,8 +20,8 @@ date order and approval limits, belong to the robot.
 | Invoice number | `invoice-number` | Any text, up to 30 characters |
 | Supplier name | `supplier-name` | Any text, up to 100 characters |
 | Supplier NUIT | `supplier-nuit` | Digits only |
-| Currency | `currency` | A list: MZN, USD or ZAR. Starts on "Select currency" (empty) |
-| Invoice date, due date | `invoice-date`, `due-date` | A real date as `YYYY-MM-DD`, typed or chosen with the calendar button beside the field |
+| Currency | `currency` | A list: MZN, USD, ZAR or EUR. Starts on "Select currency" (empty) |
+| Invoice date, due date | `invoice-date`, `due-date` | A real date as `YYYY-MM-DD`, typed, or chosen in the calendar that opens when the field is clicked or on Alt+Down |
 | Net, VAT, total amount | `net-amount`, `vat-amount`, `total-amount` | Digits and one decimal point, at most two decimals, for example `1234.56`. The selected currency is shown beside each amount |
 
 - Characters that do not fit a field are blocked as they are typed.
