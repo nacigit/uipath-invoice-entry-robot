@@ -1,6 +1,6 @@
 import { addInvoice, clearInvoices, findInvoice, listInvoices } from "./store.js";
 import { answerArrives, isAvailable } from "./mode.js";
-import { FORMATS, formatProblem, isRealDate, pasteProblem } from "./checks.js";
+import { FORMATS, formatProblem, pasteProblem } from "./checks.js";
 
 const byId = (id) => document.getElementById(id);
 
@@ -86,35 +86,6 @@ function onFieldInput(event) {
   if (!fieldFor(event.target)) return;
   clearFieldMessage(event.target);
   if (event.target.id === "currency") showCurrency();
-}
-
-// --- Date fields: typed as text, or chosen in the browser's own date picker ---
-// A click on the field, or Alt+Down, opens the picker. Typing always works.
-
-function setUpCalendar(input) {
-  const picker = byId(`${input.id}-picker`);
-  if (typeof picker.showPicker !== "function") return; // Old browser: typing only
-  const open = () => {
-    const typed = input.value.trim();
-    picker.value = isRealDate(typed) ? typed : "";
-    try {
-      picker.showPicker();
-    } catch (error) {
-      console.warn("Date picker could not open:", error); // The date can still be typed
-    }
-  };
-  input.addEventListener("click", open);
-  input.addEventListener("keydown", (event) => {
-    if (!event.altKey || event.key !== "ArrowDown") return;
-    event.preventDefault();
-    open();
-  });
-  picker.addEventListener("change", () => {
-    if (!isRealDate(picker.value)) return; // Picker was cleared
-    input.value = picker.value; // Always YYYY-MM-DD
-    clearFieldMessage(input);
-    input.focus();
-  });
 }
 
 // --- Submitting ---
@@ -215,7 +186,6 @@ async function start() {
   form.addEventListener("beforeinput", blockInvalidTyping);
   form.addEventListener("paste", rejectInvalidPaste);
   form.addEventListener("input", onFieldInput);
-  FIELDS.filter((field) => field.format === "date").forEach((field) => setUpCalendar(byId(field.id)));
   byId("search-form").addEventListener("submit", searchInvoice);
   byId("clear-register").addEventListener("click", clearRegister);
   showCurrency();

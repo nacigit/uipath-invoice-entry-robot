@@ -17,10 +17,9 @@ button.secondary { color: var(--accent); background: #fff; }
 #submit-invoice { grid-column: 1 / -1; justify-self: start; }
 select { background: #fff; }
 .field { min-width: 0; }
-.with-addon { position: relative; display: flex; align-items: center; gap: .4rem; margin-top: .25rem; }
+.with-addon { display: flex; align-items: center; gap: .4rem; margin-top: .25rem; }
 .with-addon input { margin-top: 0; flex: 1 1 auto; min-width: 0; }
 .unit { flex: none; min-width: 2.5rem; font-size: .9rem; color: var(--muted); }
-.picker { position: absolute; left: 0; bottom: 0; width: 1px; height: 1px; margin: 0; padding: 0; border: 0; opacity: 0; pointer-events: none; }
 .field-error { margin: .25rem 0 0; font-size: .85rem; font-weight: bold; color: var(--bad); }
 .field-error:empty { display: none; }
 [aria-invalid="true"] { border-color: var(--bad); box-shadow: 0 0 0 1px var(--bad); }

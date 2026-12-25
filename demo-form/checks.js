@@ -21,7 +21,7 @@ export const FORMATS = {
 };
 
 // True only for a YYYY-MM-DD date that exists, so 2026-02-30 is false.
-export function isRealDate(text) {
+function isRealDate(text) {
   if (!FORMATS.date.complete.test(text)) return false;
   const [year, month, day] = text.split("-").map(Number);
   const date = new Date(0);
