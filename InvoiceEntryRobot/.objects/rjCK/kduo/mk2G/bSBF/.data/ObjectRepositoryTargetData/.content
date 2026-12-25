@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-16"?>
+<ObjectRepositoryTargetData ContentHash="70hoeN1MzEiYumuL0sZzUg" Reference="yPug7abVfEO5zQxFjLc5Ww/bSBFCGwNF0a1aZkyMjAbmw" xmlns="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ObjectRepositoryTargetData.Data>
+    <TargetAnchorable x:Key="TargetAnchorable" BrowserURL="127.0.0.1" DesignTimeRectangle="348, 210, 1104, 24" ElementType="Text" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl tag='P' id='page-status' aaname='Ready' /&gt;" Guid="e2c586f7-dd82-4177-9886-b6f6803e1a5b" ScopeSelectorArgument="&lt;html title='Invoice Desk' app='chrome.exe' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive">
+      <imageRef attrName="InformativeScreenshot" originalValue="da7e9b4b47fafb0b477997c01f535703.jpg" xmlns="">0ZabL-9U96EyQZjMIKw9qfA</imageRef>
+    </TargetAnchorable>
+    <x:String x:Key="ActivityType">CheckState</x:String>
+  </ObjectRepositoryTargetData.Data>
+</ObjectRepositoryTargetData>

@@ -1,0 +1,14 @@
+﻿{
+  "Name": "Ready",
+  "Type": "Element",
+  "TaxonomyType": "Label",
+  "Id": "bSBFCGwNF0a1aZkyMjAbmw",
+  "Reference": "yPug7abVfEO5zQxFjLc5Ww/bSBFCGwNF0a1aZkyMjAbmw",
+  "ParentRef": "yPug7abVfEO5zQxFjLc5Ww/mk2G_pSFcESPrBhKu9s0lw",
+  "Created": "2026-12-25T12:49:04.082864Z",
+  "Updated": "2026-12-25T12:49:04.082864Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationNext.Activities, Version=26.10.4.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.9.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

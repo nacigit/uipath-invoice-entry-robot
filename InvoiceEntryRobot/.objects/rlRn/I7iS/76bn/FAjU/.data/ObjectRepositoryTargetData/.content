@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="utf-16"?>
-<ObjectRepositoryTargetData ContentHash="8DB08J7LIU2clYpRTB9bZw" xmlns="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-  <ObjectRepositoryTargetData.Data>
-    <TargetAnchorable x:Key="TargetAnchorable" BrowserURL="127.0.0.1/smoke-test.html" DesignTimeRectangle="644, 286, 146, 41" ElementType="Button" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl tag='BUTTON' id='submit-invoice' /&gt;" Guid="02a236e3-e5f9-4f05-a85b-8ce9fecb0d75" ScopeSelectorArgument="&lt;html title='Invoice smoke test' app='chrome.exe' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive">
-      <imageRef attrName="InformativeScreenshot" originalValue="e55daa5f28c99592c0092128f9b2262b.jpg" xmlns="">0PNK8xRmhAkibGMaoPuU6EQ</imageRef>
-    </TargetAnchorable>
-    <x:String x:Key="ActivityType">Click</x:String>
-  </ObjectRepositoryTargetData.Data>
-</ObjectRepositoryTargetData>
