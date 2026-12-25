@@ -1,0 +1,14 @@
+﻿{
+  "Name": "Wait for confirmation number",
+  "Type": "Element",
+  "TaxonomyType": "Input",
+  "Id": "uxpCody9NEW7tquP3m6Rqg",
+  "Reference": "yPug7abVfEO5zQxFjLc5Ww/uxpCody9NEW7tquP3m6Rqg",
+  "ParentRef": "yPug7abVfEO5zQxFjLc5Ww/xbRyrYDLyEmG0o9xxLFcZg",
+  "Created": "2026-12-25T14:55:52.263637Z",
+  "Updated": "2026-12-25T14:55:52.263637Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationNext.Activities, Version=26.10.4.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.9.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}
