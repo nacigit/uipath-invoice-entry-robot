@@ -1,0 +1,14 @@
+﻿{
+  "Name": "CNF-000001",
+  "Type": "Element",
+  "TaxonomyType": "Label",
+  "Id": "K4yPtgEWQEiUPf_8Nsl5FA",
+  "Reference": "yPug7abVfEO5zQxFjLc5Ww/K4yPtgEWQEiUPf_8Nsl5FA",
+  "ParentRef": "yPug7abVfEO5zQxFjLc5Ww/xbRyrYDLyEmG0o9xxLFcZg",
+  "Created": "2026-12-25T15:15:34.59323Z",
+  "Updated": "2026-12-25T15:15:34.59323Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationNext.Activities, Version=26.10.4.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.9.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

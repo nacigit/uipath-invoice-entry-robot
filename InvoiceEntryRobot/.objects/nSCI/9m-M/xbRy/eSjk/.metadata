@@ -1,0 +1,14 @@
+﻿{
+  "Name": "Click Submit invoice",
+  "Type": "Element",
+  "TaxonomyType": "Button",
+  "Id": "eSjkXxECWU6bhP0axV1Viw",
+  "Reference": "yPug7abVfEO5zQxFjLc5Ww/eSjkXxECWU6bhP0axV1Viw",
+  "ParentRef": "yPug7abVfEO5zQxFjLc5Ww/xbRyrYDLyEmG0o9xxLFcZg",
+  "Created": "2026-12-25T14:46:39.602821Z",
+  "Updated": "2026-12-25T14:46:39.602821Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationNext.Activities, Version=26.10.4.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.9.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

@@ -1,0 +1,12 @@
+﻿{
+  "Name": "Chrome: Invoice Desk",
+  "Type": "App",
+  "Id": "rjCKwB-eHUat-0yCy0vUsg",
+  "Reference": "yPug7abVfEO5zQxFjLc5Ww/rjCKwB-eHUat-0yCy0vUsg",
+  "Created": "2026-12-25T11:20:09.52832Z",
+  "Updated": "2026-12-25T11:20:09.52832Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationNext.Activities, Version=26.10.4.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.9.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

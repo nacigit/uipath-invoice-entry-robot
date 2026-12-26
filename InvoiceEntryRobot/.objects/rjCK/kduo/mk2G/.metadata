@@ -1,0 +1,13 @@
+﻿{
+  "Name": "Chrome: Invoice Desk",
+  "Type": "Screen",
+  "Id": "mk2G_pSFcESPrBhKu9s0lw",
+  "Reference": "yPug7abVfEO5zQxFjLc5Ww/mk2G_pSFcESPrBhKu9s0lw",
+  "ParentRef": "yPug7abVfEO5zQxFjLc5Ww/kduo0-pLzEudhELATEBKDg",
+  "Created": "2026-12-25T11:20:09.577886Z",
+  "Updated": "2026-12-25T11:20:09.577886Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationNext.Activities, Version=26.10.4.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.9.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

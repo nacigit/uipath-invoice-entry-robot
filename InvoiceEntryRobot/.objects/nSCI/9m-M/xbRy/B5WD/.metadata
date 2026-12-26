@@ -1,0 +1,14 @@
+﻿{
+  "Name": "Currency",
+  "Type": "Element",
+  "TaxonomyType": "Dropdown",
+  "Id": "B5WDrQG4ZEiAQRYEd5mmNg",
+  "Reference": "yPug7abVfEO5zQxFjLc5Ww/B5WDrQG4ZEiAQRYEd5mmNg",
+  "ParentRef": "yPug7abVfEO5zQxFjLc5Ww/xbRyrYDLyEmG0o9xxLFcZg",
+  "Created": "2026-12-25T14:01:16.522165Z",
+  "Updated": "2026-12-25T14:01:16.522165Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationNext.Activities, Version=26.10.4.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.9.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

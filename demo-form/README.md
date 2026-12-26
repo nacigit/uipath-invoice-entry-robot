@@ -21,7 +21,7 @@ date order and approval limits, belong to the robot.
 | Supplier name | `supplier-name` | Any text, up to 100 characters |
 | Supplier NUIT | `supplier-nuit` | Digits only |
 | Currency | `currency` | A list: MZN, USD, ZAR or EUR. Starts on "Select currency" (empty) |
-| Invoice date, due date | `invoice-date`, `due-date` | A real date as `YYYY-MM-DD`, typed, or chosen in the calendar that opens when the field is clicked or on Alt+Down |
+| Invoice date, due date | `invoice-date`, `due-date` | A real date, typed as `YYYY-MM-DD`. A date that does not exist, such as `2026-02-30`, is refused on submit |
 | Net, VAT, total amount | `net-amount`, `vat-amount`, `total-amount` | Digits and one decimal point, at most two decimals, for example `1234.56`. The selected currency is shown beside each amount |
 
 - Characters that do not fit a field are blocked as they are typed.

@@ -1,0 +1,13 @@
+﻿{
+  "Name": "Connect to invoice form",
+  "Type": "Screen",
+  "Id": "xbRyrYDLyEmG0o9xxLFcZg",
+  "Reference": "yPug7abVfEO5zQxFjLc5Ww/xbRyrYDLyEmG0o9xxLFcZg",
+  "ParentRef": "yPug7abVfEO5zQxFjLc5Ww/9m-MraGQEUCSbBP_3AEyUQ",
+  "Created": "2026-12-25T13:40:34.059462Z",
+  "Updated": "2026-12-25T13:40:34.059462Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationNext.Activities, Version=26.10.4.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.9.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

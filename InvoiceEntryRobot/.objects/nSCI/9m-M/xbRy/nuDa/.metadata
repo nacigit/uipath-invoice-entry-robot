@@ -1,0 +1,14 @@
+﻿{
+  "Name": "Wait for confirmation number",
+  "Type": "Element",
+  "TaxonomyType": "Label",
+  "Id": "nuDaXeRXKEebJ72iWPL6GQ",
+  "Reference": "yPug7abVfEO5zQxFjLc5Ww/nuDaXeRXKEebJ72iWPL6GQ",
+  "ParentRef": "yPug7abVfEO5zQxFjLc5Ww/xbRyrYDLyEmG0o9xxLFcZg",
+  "Created": "2026-12-25T17:51:16.662651Z",
+  "Updated": "2026-12-25T17:51:16.662651Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationNext.Activities, Version=26.10.4.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.9.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}
