@@ -1,12 +1,12 @@
 ﻿{
-  "Name": "Wait for confirmation number",
+  "Name": "Registered: CNF-000001",
   "Type": "Element",
-  "TaxonomyType": "Input",
-  "Id": "uxpCody9NEW7tquP3m6Rqg",
-  "Reference": "yPug7abVfEO5zQxFjLc5Ww/uxpCody9NEW7tquP3m6Rqg",
+  "TaxonomyType": "Label",
+  "Id": "JATLk67itUOZ5LI3tVuLUw",
+  "Reference": "yPug7abVfEO5zQxFjLc5Ww/JATLk67itUOZ5LI3tVuLUw",
   "ParentRef": "yPug7abVfEO5zQxFjLc5Ww/xbRyrYDLyEmG0o9xxLFcZg",
-  "Created": "2026-12-25T14:55:52.263637Z",
-  "Updated": "2026-12-25T14:55:52.263637Z",
+  "Created": "2026-12-25T20:12:48.752056Z",
+  "Updated": "2026-12-25T20:12:48.752056Z",
   "CreatedBy": [
     "UiPath.UIAutomationNext.Activities, Version=26.10.4.0, Culture=neutral, PublicKeyToken=null",
     "UiPath.Platform, Version=26.9.0.0, Culture=neutral, PublicKeyToken=null"

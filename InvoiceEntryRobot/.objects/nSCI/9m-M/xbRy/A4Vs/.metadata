@@ -1,0 +1,14 @@
+﻿{
+  "Name": "Click Find invoice",
+  "Type": "Element",
+  "TaxonomyType": "Button",
+  "Id": "A4VsHkG6oEW0blaUsvu6Yw",
+  "Reference": "yPug7abVfEO5zQxFjLc5Ww/A4VsHkG6oEW0blaUsvu6Yw",
+  "ParentRef": "yPug7abVfEO5zQxFjLc5Ww/xbRyrYDLyEmG0o9xxLFcZg",
+  "Created": "2026-12-25T17:37:42.590464Z",
+  "Updated": "2026-12-25T17:37:42.590464Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationNext.Activities, Version=26.10.4.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.9.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}
