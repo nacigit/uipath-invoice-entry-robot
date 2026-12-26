@@ -11,17 +11,18 @@ Excel input -> UiPath robot -> local web form -> Excel report
 The web form stands in for an external business system. The robot uses it only
 through the screen, as a user would.
 
-Steps: initialise, load invoices, validate, submit, report, close.
+Steps: load settings, load invoices, validate, submit, report.
 
 | Layer | Workflows | May know about |
 | --- | --- | --- |
-| Control | `Main` | All other workflows |
+| Control | `Main`, `ProcessInvoice` | The workflows they call |
 | Business | `ValidateInvoice` | Invoice data and rules only |
-| Application | `OpenForm`, `SubmitInvoice`, `FindInvoice`, `CloseForm` | The web form only |
-| Data and support | `InitSettings`, `LoadInvoices`, `WriteReport`, `TakeScreenshot` | Files only |
+| Application | `OpenForm`, `FindInvoice`, `SubmitInvoice` | The web form only |
+| Data and support | `InitSettings`, `LoadInvoices`, `CreateResults`, `WriteReport` | Files and the results table only |
 
-Only `Main` calls other workflows. A change to the form therefore affects the
-application layer only.
+Only `Main` and `ProcessInvoice` call other workflows. `Main` runs the whole
+process, and `ProcessInvoice` handles one invoice. A change to the form
+therefore affects the application layer only.
 
 ## Decisions
 | Decision | Reason | Rejected |
@@ -32,6 +33,10 @@ application layer only.
 | Screen automation | The target system is treated as having no API | API: the better choice when one exists |
 | One invoice at a time | Easy to trace, retry and audit | Parallel runs: not needed for this volume |
 | Enter VAT and total as printed on the invoice | Differences stay visible and BR05 can catch them | Automatic calculation: would hide supplier errors |
+| Load a fresh form before every attempt | No data or error message remains from the previous attempt | Reusing the open form: faster, but less reliable |
+| Keep the error message in the log and report | Gives the reason without permission to record the screen | Screenshots: need that permission and can show unrelated windows |
+| Leave the browser open after the run | The register can be checked at once, and other tabs are not affected | Closing the browser |
+| Store text that starts like a formula as plain text | Input data cannot run as a formula when the report is opened | Writing the text unchanged |
 
 Planned evolution: a dispatcher that fills an Orchestrator queue and a
 performer on REFramework. These become two processes, still not microservices.
@@ -40,23 +45,24 @@ performer on REFramework. These become two processes, still not microservices.
 
 | Workflow | Job |
 | --- | --- |
-| `Main` | Runs the steps, loops over invoices, catches exceptions |
+| `Main` | Runs the steps, loops over invoices, stops after repeated failures |
 | `InitSettings` | Reads `Config.xlsx` |
 | `LoadInvoices` | Reads the input file and checks its columns |
+| `CreateResults` | Creates the empty results table |
 | `ValidateInvoice` | Applies the business rules, returns the reason |
-| `OpenForm` | Opens the browser and checks the form is ready |
+| `ProcessInvoice` | Handles one invoice, catches exceptions and retries |
+| `OpenForm` | Loads a fresh form and checks it is ready |
 | `SubmitInvoice` | Fills the form, returns the confirmation number |
 | `FindInvoice` | Checks whether an invoice is already registered |
-| `TakeScreenshot` | Saves the screen on a system error |
 | `WriteReport` | Writes results and summary |
-| `CloseForm` | Closes the browser |
 
 ## Settings
 All in `Config.xlsx`. Paths are relative to the project.
 
 | Setting | Meaning |
 | --- | --- |
-| `InputFile`, `OutputFolder` | Where files are read and written |
+| `InputFile`, `InputSheet` | File and sheet the invoices are read from |
+| `OutputFolder` | Where the report is written |
 | `FormUrl` | Address of the local web form |
 | `AllowedCurrencies`, `AmountTolerance` | Values used by BR06 and BR05 |
 | `ApprovalLimitMZN`, `ApprovalLimitUSD`, `ApprovalLimitZAR` | Limit per currency, used by BR07 |
@@ -67,15 +73,15 @@ All in `Config.xlsx`. Paths are relative to the project.
 ## Quality targets
 - Every input row appears exactly once in the report.
 - No invoice is entered twice, even after a retry or a second run.
-- Any failure can be explained from the log and screenshot.
+- Any failure can be explained from the log and the report.
 - The same input gives the same validation result.
 
 ## Exceptions
 | | Business | System |
 | --- | --- | --- |
 | Cause | Data breaks a rule | Application or environment failed |
-| Retry | No | Up to 2 times, after reopening the form |
-| Status | `Rejected` | `Failed`, with screenshot |
+| Retry | No | Up to 2 times, each with a fresh form |
+| Status | `Rejected` | `Failed`, with the error message |
 | Next | Next invoice | Next invoice, stop after 3 in a row |
 
 `FindInvoice` runs before the first attempt and before every retry. Found
@@ -89,13 +95,14 @@ A missing input or config file stops the run.
 
 ## Logging
 - Info: start, end, result of each invoice, totals
-- Warn: rejections and retries
+- Warn: rejections, failed attempts and skipped invoices
 - Error: system failures
 
-Each message holds the run ID and invoice number.
+Each message about an invoice holds its row or invoice number.
 
 ## Roadmap
 Not part of v1.0:
 - v1.1: read PDF invoices with a local AI model. The business rules still
   decide, and a person confirms each AI-read invoice.
+- Results dashboard with PDF export, using the data in the report.
 - Later: Orchestrator queues, REFramework, SQL logging, Power BI.
