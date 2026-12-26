@@ -93,13 +93,13 @@
       <AssemblyReference>System.Runtime.Numerics</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="OpenForm" sap:VirtualizedContainerService.HintSize="1106,609.656" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="OpenForm" sap:VirtualizedContainerService.HintSize="865,609.656" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <sap:WorkflowViewStateService.ViewState>
       <scg:Dictionary x:TypeArguments="x:String, x:Object">
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
-    <uix:NApplicationCard AttachMode="ByInstance" DisplayName="Connect to invoice form" HealingAgentBehavior="Job" sap:VirtualizedContainerService.HintSize="710,396" sap2010:WorkflowViewState.IdRef="NApplicationCard_1" ScopeGuid="12a8ec6e-fd5a-4b96-8e86-a06176ccd418" Version="V2">
+    <uix:NApplicationCard AttachMode="ByInstance" DisplayName="Connect to invoice form" HealingAgentBehavior="Job" sap:VirtualizedContainerService.HintSize="710,420" sap2010:WorkflowViewState.IdRef="NApplicationCard_1" ScopeGuid="12a8ec6e-fd5a-4b96-8e86-a06176ccd418" Version="V2">
       <uix:NApplicationCard.Body>
         <ActivityAction x:TypeArguments="x:Object">
           <ActivityAction.Argument>
@@ -111,10 +111,10 @@
                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
-            <uix:NGoToUrl DisplayName="Load the form page" sap:VirtualizedContainerService.HintSize="680,48" sap2010:WorkflowViewState.IdRef="NGoToUrl_1" ScopeIdentifier="12a8ec6e-fd5a-4b96-8e86-a06176ccd418" Version="V5">
+            <uix:NGoToUrl DisplayName="Load the form page " sap:VirtualizedContainerService.HintSize="680,48" sap2010:WorkflowViewState.IdRef="NGoToUrl_1" ScopeIdentifier="12a8ec6e-fd5a-4b96-8e86-a06176ccd418" Version="V5">
               <uix:NGoToUrl.Url>
                 <InArgument x:TypeArguments="x:String">
-                  <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_17">in_Settings["FormUrl"]</CSharpValue>
+                  <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_30">in_Settings["FormUrl"]</CSharpValue>
                 </InArgument>
               </uix:NGoToUrl.Url>
               <sap:WorkflowViewStateService.ViewState>
@@ -165,7 +165,13 @@
                 </Sequence>
               </uix:NCheckState.IfNotExists>
               <uix:NCheckState.Target>
-                <uix:TargetAnchorable BrowserURL="127.0.0.1" ContentHash="70hoeN1MzEiYumuL0sZzUg" DesignTimeRectangle="348, 210, 1104, 24" ElementType="Text" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl tag='P' id='page-status' aaname='Ready' /&gt;" Guid="e2c586f7-dd82-4177-9886-b6f6803e1a5b" InformativeScreenshot="da7e9b4b47fafb0b477997c01f535703.jpg" Reference="yPug7abVfEO5zQxFjLc5Ww/bSBFCGwNF0a1aZkyMjAbmw" ScopeSelectorArgument="&lt;html title='Invoice Desk' app='chrome.exe' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
+                <uix:TargetAnchorable BrowserURL="127.0.0.1" ContentHash="50TLcuyhXk6N3TkfCOFu6w" DesignTimeRectangle="348, 210, 1104, 24" ElementType="Text" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl tag='P' id='page-status' aaname='Ready' /&gt;" Guid="e2c586f7-dd82-4177-9886-b6f6803e1a5b" InformativeScreenshot="da7e9b4b47fafb0b477997c01f535703.jpg" Reference="yPug7abVfEO5zQxFjLc5Ww/bSBFCGwNF0a1aZkyMjAbmw" ScopeSelectorArgument="&lt;html title='Invoice Desk' app='chrome.exe' /&gt;" SearchSteps="Selector" Version="V6">
+                  <uix:TargetAnchorable.WaitForReadyArgument>
+                    <InArgument x:TypeArguments="uix:NWaitForReady">
+                      <CSharpValue x:TypeArguments="uix:NWaitForReady" sap2010:WorkflowViewState.IdRef="CSharpValue`1_27">UiPath.UIAutomationNext.Enums.NWaitForReady.Complete</CSharpValue>
+                    </InArgument>
+                  </uix:TargetAnchorable.WaitForReadyArgument>
+                </uix:TargetAnchorable>
               </uix:NCheckState.Target>
               <uix:NCheckState.Timeout>
                 <InArgument x:TypeArguments="x:Double">
@@ -187,10 +193,10 @@
         </InArgument>
       </uix:NApplicationCard.OpenMode>
       <uix:NApplicationCard.TargetApp>
-        <uix:TargetApp Area="0, 0, 0, 0" BrowserType="Chrome" ContentHash="xdX2dMcTG0GJ88uCPl-rqA" InformativeScreenshot="1f42e5b9cd554b5f71a6f2ca7744543b.jpg" Reference="yPug7abVfEO5zQxFjLc5Ww/mk2G_pSFcESPrBhKu9s0lw" Selector="&lt;html title='Invoice Desk' app='chrome.exe' /&gt;" Version="V3">
+        <uix:TargetApp Area="0, 0, 0, 0" BrowserType="Chrome" ContentHash="-l33mpq4uk6mKEDwkpK3ZA" InformativeScreenshot="1f42e5b9cd554b5f71a6f2ca7744543b.jpg" Reference="yPug7abVfEO5zQxFjLc5Ww/mk2G_pSFcESPrBhKu9s0lw" Selector="&lt;html title='Invoice Desk' app='chrome.exe' /&gt;" Version="V3">
           <uix:TargetApp.Url>
             <InArgument x:TypeArguments="x:String">
-              <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_5">in_Settings["FormUrl"]</CSharpValue>
+              <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_26">in_Settings["FormUrl"]</CSharpValue>
             </InArgument>
           </uix:TargetApp.Url>
         </uix:TargetApp>
