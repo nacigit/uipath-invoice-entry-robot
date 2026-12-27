@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src data:; base-uri 'none'; form-action 'none'">
+  <title>Invoice robot results</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Results dashboard</h1>
+      <p>What the invoice robot did in one run. Fictional data only.</p>
+      <p id="source-note" hidden></p>
+    </div>
+    <div class="actions">
+      <input id="report-file" class="visually-hidden" type="file" accept=".xlsx">
+      <label for="report-file" class="button">Open another report</label>
+      <button id="export-pdf" type="button" disabled>Export to PDF</button>
+    </div>
+  </header>
+
+  <main>
+    <p id="page-status" role="status">Loading…</p>
+
+    <div id="report" hidden>
+      <p id="run-info"></p>
+
+      <section aria-labelledby="results-title">
+        <h2 id="results-title">Results</h2>
+        <dl id="totals"></dl>
+      </section>
+
+      <div class="chart-row">
+        <section class="chart" aria-labelledby="status-title">
+          <h2 id="status-title">Results by status</h2>
+          <div class="donut-chart">
+            <div id="status-chart"></div>
+            <ul id="status-legend" class="legend"></ul>
+          </div>
+        </section>
+
+        <section class="chart" aria-labelledby="reasons-title">
+          <h2 id="reasons-title">Why invoices need attention</h2>
+          <p class="note">One invoice can have more than one reason.</p>
+          <ul id="reasons"></ul>
+        </section>
+      </div>
+
+      <section class="chart" aria-labelledby="times-title">
+        <h2 id="times-title">Time per invoice</h2>
+        <p id="times-note" class="note"></p>
+        <div id="time-chart"></div>
+        <ul id="time-legend" class="key-list"></ul>
+      </section>
+
+      <section aria-labelledby="invoices-title">
+        <div class="section-head">
+          <h2 id="invoices-title">Invoices</h2>
+          <label>Show
+            <select id="filter">
+              <option value="attention">Needs attention</option>
+              <option value="all">All invoices</option>
+            </select>
+          </label>
+        </div>
+        <div class="table-tools">
+          <p id="table-summary" role="status"></p>
+          <button id="clear-filter" type="button" class="secondary">Clear filter</button>
+          <label class="search">Invoice number
+            <input id="search" type="search" autocomplete="off" spellcheck="false">
+          </label>
+        </div>
+        <div class="scroll">
+          <table>
+            <thead id="invoices-head">
+              <tr>
+                <th scope="col"><button type="button" class="sort" data-column="row">Row</button></th>
+                <th scope="col"><button type="button" class="sort" data-column="invoiceNumber">Invoice</button></th>
+                <th scope="col"><button type="button" class="sort" data-column="status">Status</button></th>
+                <th scope="col"><button type="button" class="sort" data-column="reason">Reason</button></th>
+                <th scope="col"><button type="button" class="sort" data-column="confirmation">Confirmation</button></th>
+                <th scope="col"><button type="button" class="sort" data-column="attempts">Attempts</button></th>
+              </tr>
+            </thead>
+            <tbody id="invoices"></tbody>
+          </table>
+        </div>
+        <p id="no-invoices" class="note" hidden>Nothing to show.</p>
+      </section>
+    </div>
+  </main>
+
+  <div id="tooltip" aria-hidden="true" hidden></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

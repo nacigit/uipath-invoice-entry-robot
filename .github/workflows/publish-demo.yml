@@ -1,10 +1,12 @@
-name: Publish demo form
+name: Publish demo pages
 
 on:
   push:
     branches: [main]
     paths:
       - demo-form/**
+      - dashboard/**
+      - sample-output/**
       - .github/workflows/publish-demo.yml
   workflow_dispatch:
 
@@ -26,9 +28,14 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v6
+      - name: Collect the pages
+        run: |
+          mkdir site
+          cp -r demo-form/. site/
+          cp -r dashboard sample-output site/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:
-          path: demo-form
+          path: site
       - id: deployment
         uses: actions/deploy-pages@v4
