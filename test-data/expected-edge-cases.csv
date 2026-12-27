@@ -1,0 +1,12 @@
+ExcelRow,InvoiceNumber,ExpectedStatus,ExpectedRule
+2,INV-2026-0101,Success,
+3,INV-2026-0102,Success,
+4,inv-2026-0101,Rejected,BR03
+5,INV-2026-0104,Rejected,"BR01, BR02, BR06"
+6,INV-2026-0105,Rejected,BR04
+7,INV-2026-0106,Rejected,BR04
+8,INV-2026-0107,Rejected,BR05
+9,INV-2026-0108,Rejected,BR05
+10,INV-2026-0109,Rejected,BR07
+11,INV-2026-0110,Rejected,BR07
+12,'=1+1,Rejected,BR01
