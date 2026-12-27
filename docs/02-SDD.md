@@ -11,6 +11,9 @@ Excel input -> UiPath robot -> local web form -> Excel report
 The web form stands in for an external business system. The robot uses it only
 through the screen, as a user would.
 
+The results dashboard is a separate web page. It reads the Excel report and
+never talks to the robot or the form.
+
 Steps: load settings, load invoices, validate, submit, report.
 
 | Layer | Workflows | May know about |
@@ -37,6 +40,7 @@ therefore affects the application layer only.
 | Keep the error message in the log and report | Gives the reason without permission to record the screen | Screenshots: need that permission and can show unrelated windows |
 | Leave the browser open after the run | The register can be checked at once, and other tabs are not affected | Closing the browser |
 | Store text that starts like a formula as plain text | Input data cannot run as a formula when the report is opened | Writing the text unchanged |
+| Dashboard is read-only and has no login | It has no server, and a password checked in the browser can be bypassed | Admin area: planned for a later version, with a server and a database |
 
 Planned evolution: a dispatcher that fills an Orchestrator queue and a
 performer on REFramework. These become two processes, still not microservices.
@@ -104,5 +108,5 @@ Each message about an invoice holds its row or invoice number.
 Not part of v1.0:
 - v1.1: read PDF invoices with a local AI model. The business rules still
   decide, and a person confirms each AI-read invoice.
-- Results dashboard with PDF export, using the data in the report.
-- Later: Orchestrator queues, REFramework, SQL logging, Power BI.
+- Later: Orchestrator queues, REFramework, SQL logging, Power BI,
+  and an admin area with login and a database.
