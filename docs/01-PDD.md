@@ -1,6 +1,6 @@
 # Process Definition Document
 
-Status: draft
+Status: version 1.0
 
 ## Purpose
 Enter supplier invoices from an Excel file into a web form, as an accounts
