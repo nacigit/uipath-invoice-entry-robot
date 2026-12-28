@@ -4,8 +4,7 @@ A UiPath robot that reads supplier invoices from Excel, checks them against
 seven business rules, enters the valid ones in a web form and reports the
 result of every invoice.
 
-Portfolio project, designed and built alone. All companies, invoices and
-limits are fictional.
+Personal project. All companies, invoices and limits are fictional.
 
 **In short:** 20 invoices in about 2.5 minutes, no invoice entered twice, and
 a result for every row, even when the run stops early.
@@ -85,7 +84,8 @@ minutes.
 - **The dashboard stays in the browser.** The report is never uploaded. The
   page uses no external code, shows report data as plain text only, and has a
   strict Content-Security-Policy.
-- **Local only.** The demo form listens on `127.0.0.1` only.
+- **No data leaves the browser.** The robot uses a local copy of the form on
+  `127.0.0.1`. The online demo keeps invoices in the visitor's browser only.
 - **Fictional data only.** No real companies, people or tax numbers.
 
 ## Deployment
