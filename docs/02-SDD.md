@@ -1,6 +1,6 @@
 # Solution Design Document
 
-Status: draft. Describes the planned design until each part is built.
+Status: version 1.0. Describes the robot as built.
 
 ## Architecture
 Style: modular monolith. One UiPath process, published as one package, made
@@ -103,6 +103,23 @@ A missing input or config file stops the run.
 - Error: system failures
 
 Each message about an invoice holds its row or invoice number.
+
+## Deployment
+The robot runs as an attended robot: a person starts it from UiPath Assistant.
+
+1. Publish the project from Studio to the Orchestrator personal workspace.
+2. Assistant installs the package and lists the robot.
+3. Orchestrator keeps the job, its status and its log.
+
+![A successful job in Orchestrator](screenshots/orchestrator-job.png)
+
+A published package runs outside the repository, so relative paths do not work
+there. Before publishing, set `InputFile` and `OutputFolder` in `Config.xlsx`
+to full paths. This change is not committed.
+
+In production, the same package would run unattended on a Windows virtual
+machine, started by a schedule, with the settings in Orchestrator assets and
+the invoices in a queue.
 
 ## Roadmap
 Not part of v1.0:
